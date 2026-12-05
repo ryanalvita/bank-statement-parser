@@ -16,6 +16,7 @@ export default defineConfig({
     icon(),
     mdx(),
     sitemap({
+      filter: (page) => !/\/(feedback|support|example)\/?$/.test(page),
       changefreq: "weekly",
       priority: 0.7,
       lastmod: new Date(),

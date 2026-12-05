@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bankstatementparser.ryanalvita.com/sitemap-index.xml

@@ -6,12 +6,46 @@ import ScrollReveal from "../components/ScrollReveal.tsx";
 import ParserInteraction from "../components/parser/ParserInteraction";
 import FAQSection from "../components/FAQSection.astro";
 import { SITE } from "../config/site.mjs";
+import { FAQ_ITEMS } from "../config/faq.mjs";
+
+const title = "Bank Statement Parser: Convert ABN AMRO PDF to Excel";
+const description =
+	"Free bank statement parser. Convert ABN AMRO statement PDFs into transactions you can paste into Excel or Google Sheets. Runs in your browser, nothing is uploaded.";
+
+const jsonLd = [
+	{
+		"@context": "https://schema.org",
+		"@type": "WebApplication",
+		name: SITE.title,
+		url: SITE.url,
+		description,
+		applicationCategory: "FinanceApplication",
+		operatingSystem: "Any (web browser)",
+		browserRequirements: "Requires JavaScript",
+		offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
+		author: {
+			"@type": "Person",
+			name: "Ryan Alvita",
+			url: "https://github.com/ryanalvita",
+		},
+	},
+	{
+		"@context": "https://schema.org",
+		"@type": "FAQPage",
+		mainEntity: FAQ_ITEMS.map((f) => ({
+			"@type": "Question",
+			name: f.q,
+			acceptedAnswer: { "@type": "Answer", text: f.a },
+		})),
+	},
+];
 ---
 
 <Layout
-	title={`Bank Statement Parser | ${SITE.title}`}
-	description="Parse bank statement PDFs and copy transactions to your spreadsheet."
+	title={title}
+	description={description}
 	canonicalURL="/"
+	jsonLd={jsonLd}
 >
 	<Header />
 	<main id="main-content" role="main">
@@ -23,8 +57,8 @@ import { SITE } from "../config/site.mjs";
 			</ScrollReveal>
 			<ScrollReveal client:load delay={0.15}>
 				<p class="mt-4 text-base md:text-lg text-gray-600 max-w-3xl mx-auto">
-					Freely and safely bank statement PDFs, and copy transactions into your
-					spending tracker spreadsheet.
+					Convert your bank statement PDF into rows you can copy into your spending
+					tracker spreadsheet. Currently supports ABN AMRO statements.
 				</p>
 			</ScrollReveal>
 			<ScrollReveal client:load delay={0.2}>
