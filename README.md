@@ -103,7 +103,7 @@ src/
       bankParser.ts                # Generic parser interfaces
   pages/
     index.astro                    # Main parser page
-    about.astro
+    faq.astro
     feedback.astro
     support.astro
 ```

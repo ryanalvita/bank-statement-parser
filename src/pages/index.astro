@@ -4,6 +4,7 @@ import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import ScrollReveal from "../components/ScrollReveal.tsx";
 import ParserInteraction from "../components/parser/ParserInteraction";
+import FAQSection from "../components/FAQSection.astro";
 import { SITE } from "../config/site.mjs";
 ---
 
@@ -17,12 +18,12 @@ import { SITE } from "../config/site.mjs";
 		<section class="max-w-5xl mx-auto px-4 pt-16 pb-6 text-center">
 			<ScrollReveal client:load>
 				<h1 class="text-4xl md:text-5xl font-bold text-gray-900">
-					Parse your bank statement, safely.
+					Parse your bank statement PDFs to spreadsheet, free and safe.
 				</h1>
 			</ScrollReveal>
 			<ScrollReveal client:load delay={0.15}>
 				<p class="mt-4 text-base md:text-lg text-gray-600 max-w-3xl mx-auto">
-					Parse your bank statement PDFs and copy transactions into your
+					Freely and safely bank statement PDFs, and copy transactions into your
 					spending tracker spreadsheet.
 				</p>
 			</ScrollReveal>
@@ -39,6 +40,8 @@ import { SITE } from "../config/site.mjs";
 				<ParserInteraction client:load />
 			</ScrollReveal>
 		</section>
+
+		<FAQSection />
 	</main>
 	<Footer />
 </Layout>
