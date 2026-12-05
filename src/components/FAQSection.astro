@@ -1,8 +1,7 @@
 ---
 import ScrollReveal from "./ScrollReveal.tsx";
-import { SITE } from "../config/site.mjs";
 
-const toPublicAsset = (path) => `${SITE.base}${path}`;
+const toPublicAsset = (path) => path;
 const howToUseVideoSrc = toPublicAsset("/videos/how-do-i-use-it.mp4");
 const securityProofVideoSrc = toPublicAsset(
 	"/videos/are-my-files-uploaded-to-a-server.mp4"
