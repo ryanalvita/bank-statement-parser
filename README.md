@@ -1,6 +1,6 @@
-# Bank Statement Parser
+# Bank PDF to Sheet
 
-Bank Statement Parser is a local-first web app that extracts transactions from bank statement PDFs and prepares them for spreadsheet workflows.
+Bank PDF to Sheet is a local-first web app that extracts transactions from bank statement PDFs and prepares them for spreadsheet workflows.
 
 ## What It Does
 

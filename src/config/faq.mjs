@@ -2,7 +2,7 @@
 export const FAQ_ITEMS = [
 	{
 		q: "What does this tool do?",
-		a: "Bank Statement Parser reads your statement PDF, extracts the transaction lines and converts them into structured rows. You can copy the result as TSV and paste it into your spreadsheet.",
+		a: "Bank PDF to Sheet reads your statement PDF, extracts the transaction lines and converts them into structured rows. You can copy the result as TSV and paste it into your spreadsheet.",
 	},
 	{
 		q: "Which bank is currently supported?",
