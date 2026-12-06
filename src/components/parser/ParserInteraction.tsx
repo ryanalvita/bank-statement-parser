@@ -173,8 +173,8 @@ export default function ParserInteraction() {
 					2. Upload Statement
 				</h2>
 				<p className="mt-1 text-muted">
-					Upload a PDF file. The file will stay in your browser and never
-					submitted.
+					Upload a PDF file. It is processed locally in your browser and is
+					never submitted.
 				</p>
 
 				<input

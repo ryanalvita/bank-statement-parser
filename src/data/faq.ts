@@ -39,10 +39,21 @@ Your browser does not support the video tag.
     a: "Parsing is currently tuned for ABN AMRO statement layouts. ING, Rabobank, ASN Bank and bunq are listed in the interface but are not supported yet.",
   },
   {
+    id: "safe",
+    q: "Is it safe to use with my bank statement?",
+    a: "Yes. Your PDF is processed locally in your browser and is never submitted to a server. There is no account, no upload and no ads, and the tool is free. The only thing loaded from the internet is the PDF reading library (pdf.js), which is code and does not contain your data. You can confirm in your browser's network tab that no request carries your file.",
+    body: `<p>Yes. Your PDF is <strong>processed locally in your browser</strong> and is <strong>never submitted</strong> to a server. There is no account, no upload and no ads, and the tool is free.</p>
+<ul>
+<li>Your statement stays on your device, in the browser tab, and is gone when you close it.</li>
+<li>The only thing loaded from the internet is the PDF reading library (pdf.js). That is code and does not contain your data.</li>
+<li>You can confirm it yourself: open your browser's network tab, upload a statement, and check that no request carries your file.</li>
+</ul>`,
+  },
+  {
     id: "free-and-private",
     q: "Are my files uploaded to a server?",
-    a: "No. Parsing happens locally in your browser, so your statement file stays on your device and is never submitted. The tool is free and has no ads.",
-    body: `<p>No. Parsing happens locally in your browser, so your statement file stays on your device and is never submitted. The tool is free and has no ads.</p>
+    a: "No. Parsing happens locally in your browser, with a local-first workflow, so your statement file stays on your device and is never submitted. The video shows what that looks like.",
+    body: `<p>No. Parsing happens locally in your browser, with a local-first workflow, so your statement file stays on your device and is never submitted. The video shows what that looks like.</p>
 <video controls preload="metadata" playsinline class="aspect-video w-full rounded-2xl border border-line bg-black">
 <source src="/videos/are-my-files-uploaded-to-a-server.mp4" type="video/mp4" />
 Your browser does not support the video tag.

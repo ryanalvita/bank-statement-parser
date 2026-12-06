@@ -18,7 +18,7 @@ export const SITE = {
     headlineHighlight: "Bank PDF to Sheet",
     headlineAfter: " Converter",
     subtitle:
-      "Turn a bank statement PDF into rows you can paste into Excel or Google Sheets. Currently supports ABN AMRO. Your file stays in your browser.",
+      "Turn a bank statement PDF into rows you can paste into Excel or Google Sheets. Currently supports ABN AMRO. Free and safe by design: your statement is processed locally in your browser and is never submitted.",
     primaryCta: { label: "Convert a statement", href: "#tool" },
     secondaryCta: { label: "Read the FAQ", href: "/faq/" },
   },
@@ -29,7 +29,7 @@ export const SITE = {
   },
 
   links: {
-    issues: "https://github.com/ryanalvita/bankpdftosheet/issues",
+    issues: "https://github.com/ryanalvita/bank-statement-parser/issues",
     coffee: "https://buymeacoffee.com/ryanalvita",
     email: "mailto:ryanalvita@gmail.com",
   },
