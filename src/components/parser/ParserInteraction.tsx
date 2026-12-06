@@ -124,9 +124,9 @@ export default function ParserInteraction() {
 	};
 
 	return (
-		<section className="rounded-2xl border border-gray-200 bg-white p-4 md:p-6">
+		<section className="rounded-2xl border border-line bg-card p-4 md:p-8">
 			<div>
-				<h2 className="text-base font-semibold text-gray-900">
+				<h2 className="text-xl font-bold">
 					1. Choose Your Bank
 				</h2>
 			</div>
@@ -144,10 +144,10 @@ export default function ParserInteraction() {
 							type="button"
 							disabled={!bank.enabled}
 							onClick={() => setSelectedBank(bank.id)}
-							className={`relative rounded-lg border px-3 py-2 text-left transition-colors ${disabledClasses} ${
+							className={`relative rounded-xl border bg-white px-3 py-3 text-left transition-colors ${disabledClasses} ${
 								isSelected
-									? "border-black bg-gray-50"
-									: "border-gray-200 bg-white hover:border-gray-300"
+									? "border-accent ring-2 ring-accent"
+									: "border-line-strong hover:border-accent"
 							}`}
 						>
 							<div className="flex items-center justify-center">
@@ -159,7 +159,7 @@ export default function ParserInteraction() {
 								/>
 							</div>
 							{!bank.enabled ? (
-								<span className="absolute -top-2 right-2 rounded-full border border-gray-200 bg-white px-2 py-0.5 text-[10px] font-medium leading-none text-gray-600 whitespace-nowrap">
+								<span className="absolute -top-2 right-2 rounded-full border border-line-strong bg-card px-2 py-0.5 text-[10px] font-medium leading-none text-muted whitespace-nowrap">
 									📋 In the backlog
 								</span>
 							) : null}
@@ -169,10 +169,10 @@ export default function ParserInteraction() {
 			</div>
 
 			<div className="mt-4">
-				<h2 className="text-base font-semibold text-gray-900">
+				<h2 className="text-xl font-bold">
 					2. Upload Statement
 				</h2>
-				<p className="mt-1 text-sm text-gray-600">
+				<p className="mt-1 text-muted">
 					Upload a PDF file. The file will stay in your browser and never
 					submitted.
 				</p>
@@ -184,79 +184,79 @@ export default function ParserInteraction() {
 					multiple={false}
 					onChange={handleFileChange}
 					disabled={!activeBank.enabled}
-					className="mt-3 block w-full text-sm text-gray-700 file:mr-3 file:rounded file:border file:border-gray-300 file:bg-white file:px-3 file:py-1 file:text-sm disabled:cursor-not-allowed disabled:opacity-60"
+					className="mt-4 block w-full text-muted file:mr-4 file:cursor-pointer file:rounded-full file:border file:border-line-strong file:bg-bg file:px-5 file:py-2 file:font-semibold file:text-ink hover:file:bg-card disabled:cursor-not-allowed disabled:opacity-60"
 				/>
 			</div>
 
-			{error ? <p className="mt-2 text-sm text-red-700">{error}</p> : null}
+			{error ? <p className="mt-3 text-red-700 dark:text-red-400">{error}</p> : null}
 
-			<div className="mt-4 flex flex-wrap gap-2">
+			<div className="mt-5 flex flex-wrap gap-3">
 				<button
 					type="button"
 					onClick={handleCopyTsv}
 					disabled={!tsvOutput}
-					className="rounded border border-gray-300 px-3 py-1 text-sm text-gray-700 hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50"
+					className="btn btn-primary px-5 py-2 text-sm disabled:cursor-not-allowed disabled:opacity-40"
 				>
 					Copy TSV
 				</button>
 				<button
 					type="button"
 					onClick={handleReset}
-					className="rounded border border-gray-300 px-3 py-1 text-sm text-gray-700 hover:bg-gray-50"
+					className="btn btn-ghost px-5 py-2 text-sm"
 				>
 					Reset
 				</button>
 			</div>
 
 			{copyStatus ? (
-				<p className="mt-2 text-sm text-green-700">{copyStatus}</p>
+				<p className="mt-3 text-accent-text">{copyStatus}</p>
 			) : null}
 
 			{transactions.length > 0 ? (
 				<section className="mt-6">
-					<h3 className="text-sm font-medium text-gray-900">
+					<h3 className="text-lg font-bold">
 						Parsed Transactions
 					</h3>
-					<div className="mt-2 overflow-x-auto rounded border border-gray-300">
-						<table className="min-w-full border-collapse text-left text-sm">
-							<thead className="bg-gray-100 text-gray-800">
+					<div className="mt-3 overflow-x-auto rounded-xl border border-line">
+						<table className="min-w-full border-collapse text-left text-sm text-ink">
+							<thead className="bg-bg text-ink">
 								<tr>
-									<th className="border-b border-gray-300 px-3 py-2">Date</th>
-									<th className="border-b border-gray-300 px-3 py-2">Time</th>
-									<th className="border-b border-gray-300 px-3 py-2">
+									<th className="border-b border-line px-3 py-2">Date</th>
+									<th className="border-b border-line px-3 py-2">Time</th>
+									<th className="border-b border-line px-3 py-2">
 										Description
 									</th>
-									<th className="border-b border-gray-300 px-3 py-2">
+									<th className="border-b border-line px-3 py-2">
 										Category
 									</th>
-									<th className="border-b border-gray-300 px-3 py-2">
+									<th className="border-b border-line px-3 py-2">
 										Outcome
 									</th>
-									<th className="border-b border-gray-300 px-3 py-2">Income</th>
+									<th className="border-b border-line px-3 py-2">Income</th>
 								</tr>
 							</thead>
 							<tbody>
 								{transactions.map((transaction, index) => (
 									<tr
 										key={`${transaction.date}-${transaction.description}-${index}`}
-										className="odd:bg-white even:bg-gray-50"
+										className="odd:bg-card even:bg-bg"
 									>
-										<td className="border-b border-gray-200 px-3 py-2">
+										<td className="border-b border-line px-3 py-2">
 											{transaction.date}
 										</td>
-										<td className="border-b border-gray-200 px-3 py-2">
+										<td className="border-b border-line px-3 py-2">
 											{transaction.time}
 										</td>
-										<td className="border-b border-gray-200 px-3 py-2">
+										<td className="border-b border-line px-3 py-2">
 											{transaction.description}
 										</td>
-										<td className="border-b border-gray-200 px-3 py-2">
+										<td className="border-b border-line px-3 py-2">
 											{transaction.category}
 										</td>
-										<td className="border-b border-gray-200 px-3 py-2">
+										<td className="border-b border-line px-3 py-2">
 											{transaction.outcome}
 										</td>
-										<td className="border-b border-gray-200 px-3 py-2">
+										<td className="border-b border-line px-3 py-2">
 											{transaction.income}
 										</td>
 									</tr>

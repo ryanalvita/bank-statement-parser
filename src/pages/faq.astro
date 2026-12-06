@@ -1,0 +1,25 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import FAQList from "../components/FAQList.astro";
+import { FAQ_ITEMS } from "../data/faq";
+import { faqJsonLd } from "../lib/seo";
+---
+
+<BaseLayout
+  title="Bank PDF to Sheet FAQ"
+  description="Answers about converting a bank statement PDF to a spreadsheet: supported banks, privacy, how to paste into Excel or Google Sheets, feedback and support."
+  jsonLd={[faqJsonLd(FAQ_ITEMS)]}
+>
+  <section class="page pt-16 pb-24">
+    <div class="max-w-3xl">
+      <h1 class="mb-3 text-5xl leading-tight font-bold md:text-6xl">
+        Frequently asked <span class="highlight">questions</span>
+      </h1>
+      <p class="mb-9 text-lg text-muted">
+        Everything about the bank PDF to spreadsheet tool, answered.<br>
+        Ready to try it? <a href="/" class="font-semibold">Open the converter</a>.
+      </p>
+      <FAQList items={FAQ_ITEMS} />
+    </div>
+  </section>
+</BaseLayout>
