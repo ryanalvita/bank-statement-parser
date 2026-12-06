@@ -49,7 +49,7 @@ export const TOOLS = [
     description: "PDF statements to spreadsheet",
   },
   {
-    name: "Blood Test Tracker",
+    name: "Blood Test Log",
     href: "https://bloodtest.ryanalvita.com",
     description: "Track glucose, cholesterol and uric acid",
   },
