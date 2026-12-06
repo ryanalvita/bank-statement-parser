@@ -49,6 +49,11 @@ export const TOOLS = [
     description: "PDF statements to spreadsheet",
   },
   {
+    name: "Blood Test Tracker",
+    href: "https://bloodtest.ryanalvita.com",
+    description: "Track glucose, cholesterol and uric acid",
+  },
+  {
     name: "Pilih SMA",
     href: "https://pilihsma.ryanalvita.com",
     description: "Explore and compare SMA data",
