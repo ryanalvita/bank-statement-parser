@@ -5,10 +5,7 @@ import MoreTools from "./MoreTools.astro";
 
 const norm = (p: string) => p.replace(/\/$/, "") || "/";
 const current = norm(Astro.url.pathname);
-const links = [
-  { label: "Home", href: "/" },
-  { label: "FAQ", href: "/faq/" },
-];
+const links = SITE.nav;
 ---
 
 <header class="border-b border-line">

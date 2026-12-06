@@ -12,6 +12,13 @@ export const SITE = {
   // 317 = purple (portfolio), 250 = blue (Windrose), 155 = green (Bank PDF to Sheet).
   accentHue: 155,
 
+  // Main navigation, left to right. "More tools" and the theme toggle are added by the header.
+  // Add a link such as { label: "Log", href: "/log/" } when the tool lives on its own page.
+  nav: [
+    { label: "Home", href: "/" },
+    { label: "FAQ", href: "/faq/" },
+  ],
+
   hero: {
     eyebrow: "",
     headlineBefore: "",
