@@ -10,6 +10,7 @@ const { hero } = SITE;
     {hero.headlineBefore}<span class="highlight">{hero.headlineHighlight}</span>{hero.headlineAfter}
   </h1>
   <p class="mt-7 max-w-xl text-lg leading-relaxed text-muted md:text-xl">{hero.subtitle}</p>
+  {hero.note && <p class="mt-5 max-w-xl text-base leading-relaxed text-muted">{hero.note}</p>}
   <div class="mt-9 flex flex-wrap gap-3">
     <a href={hero.primaryCta.href} class="btn btn-primary">{hero.primaryCta.label}</a>
     <a href={hero.secondaryCta.href} class="btn btn-ghost">{hero.secondaryCta.label}</a>
