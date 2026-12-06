@@ -18,8 +18,7 @@ export const SITE = {
     headlineHighlight: "Bank PDF to Sheet",
     headlineAfter: " Converter",
     subtitle:
-      "Turn a bank statement PDF into rows you can paste into Excel or Google Sheets.",
-    note: "Free and safe by design: your statement is processed locally in your browser and is never submitted.",
+      "Turn a bank statement PDF into rows for Excel or Google Sheets. Free and safe: it runs in your browser and your file is never submitted.",
     primaryCta: { label: "Convert a statement", href: "#tool" },
     secondaryCta: { label: "Read the FAQ", href: "/faq/" },
   },
