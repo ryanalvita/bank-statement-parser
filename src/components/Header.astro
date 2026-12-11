@@ -1,155 +1,39 @@
 ---
-import { Icon } from "astro-icon/components";
+import { SITE } from "../config/site";
+import ThemeToggle from "./ThemeToggle.astro";
+import MoreTools from "./MoreTools.astro";
 
-const normalizePath = (path) =>
-	path !== "/" && path.endsWith("/") ? path.slice(0, -1) : path;
-
-const currentPath = normalizePath(Astro.url.pathname);
-const isCurrent = (path) => currentPath === normalizePath(path);
+const norm = (p: string) => p.replace(/\/$/, "") || "/";
+const current = norm(Astro.url.pathname);
+const links = SITE.nav;
 ---
 
-<header
-	class="w-full py-4 px-4 border-b border-gray-200 bg-white sticky top-0 z-50"
-	role="banner"
->
-	<nav
-		class="max-w-6xl mx-auto flex items-center justify-between"
-		aria-label="Main navigation"
-	>
-		<a
-			href="/bank-statement-parser"
-			class="text-2xl font-bold text-gray-900 hover:text-gray-700 transition-colors"
-			aria-label="Bank Statement Parser - Home"
-		>
-			🧾 Bank Statement Parser
-		</a>
-
-		<!-- Mobile menu button -->
-		<button
-			type="button"
-			class="md:hidden p-2 text-gray-600 hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-black focus:ring-offset-2 rounded-lg"
-			aria-label="Toggle menu"
-			aria-expanded="false"
-			aria-controls="mobile-menu"
-			id="mobile-menu-button"
-		>
-			<Icon name="tabler:menu-2" class="w-6 h-6" aria-hidden="true" />
-		</button>
-
-		<!-- Desktop navigation -->
-		<ul class="hidden md:flex items-center gap-6" role="list">
-			<li>
-				<a
-					href="/bank-statement-parser"
-					class="text-gray-600 hover:text-gray-900 transition-colors"
-					aria-current={isCurrent("/bank-statement-parser") ? "page" : undefined}
-				>
-					Home
-				</a>
-			</li>
-			<li>
-				<a
-					href="/bank-statement-parser/about"
-					class="text-gray-600 hover:text-gray-900 transition-colors"
-					aria-current={isCurrent("/bank-statement-parser/about") ? "page" : undefined}
-				>
-					About
-				</a>
-			</li>
-			<li>
-				<a
-					href="/bank-statement-parser/feedback"
-					class="text-gray-600 hover:text-gray-900 transition-colors"
-					aria-current={isCurrent("/bank-statement-parser/feedback") ? "page" : undefined}
-				>
-					Feedback
-				</a>
-			</li>
-			<li>
-				<a
-					href="/bank-statement-parser/support"
-					class="text-gray-600 hover:text-gray-900 transition-colors"
-					aria-current={isCurrent("/bank-statement-parser/support") ? "page" : undefined}
-				>
-					Support
-				</a>
-			</li>
-		</ul>
-	</nav>
-
-	<!-- Mobile menu -->
-	<div
-		id="mobile-menu"
-		class="hidden md:hidden border-t border-gray-200 bg-white"
-		role="menu"
-		aria-labelledby="mobile-menu-button"
-	>
-		<ul class="flex flex-col py-4" role="list">
-			<li>
-				<a
-					href="/bank-statement-parser/feedback"
-					class="block px-4 py-3 text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition-colors"
-					role="menuitem"
-					aria-current={isCurrent("/bank-statement-parser/feedback") ? "page" : undefined}
-				>
-					Feedback
-				</a>
-			</li>
-			<li>
-				<a
-					href="/bank-statement-parser/about"
-					class="block px-4 py-3 text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition-colors"
-					role="menuitem"
-					aria-current={isCurrent("/bank-statement-parser/about") ? "page" : undefined}
-				>
-					About
-				</a>
-			</li>
-			<li>
-				<a
-					href="/bank-statement-parser/support"
-					class="block px-4 py-3 text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition-colors"
-					role="menuitem"
-					aria-current={isCurrent("/bank-statement-parser/support") ? "page" : undefined}
-				>
-					Support
-				</a>
-			</li>
-		</ul>
-	</div>
+<header class="border-b border-line">
+  <div class="page flex flex-wrap items-center justify-between gap-4 py-5">
+    <a href="/" class="flex items-center gap-2.5 font-display text-[1.375rem] font-bold tracking-tight text-ink no-underline">
+      <span aria-hidden="true" class="inline-block size-3.5 rounded-full bg-accent"></span>
+      {SITE.name}
+    </a>
+    <nav aria-label="Main" class="flex flex-wrap items-center gap-x-7 gap-y-2 text-[0.9375rem] font-medium">
+      {
+        links.map((l) => {
+          const active = norm(l.href) === current;
+          return (
+            <a
+              href={l.href}
+              aria-current={active ? "page" : undefined}
+              class:list={[
+                "border-b-2 py-1.5 text-ink no-underline",
+                active ? "border-accent font-semibold" : "border-transparent",
+              ]}
+            >
+              {l.label}
+            </a>
+          );
+        })
+      }
+      <MoreTools />
+      <ThemeToggle />
+    </nav>
+  </div>
 </header>
-
-<script>
-	// Mobile menu toggle functionality
-	const menuButton = document.getElementById("mobile-menu-button");
-	const mobileMenu = document.getElementById("mobile-menu");
-
-	if (menuButton && mobileMenu) {
-		menuButton.addEventListener("click", () => {
-			const isExpanded = menuButton.getAttribute("aria-expanded") === "true";
-			menuButton.setAttribute("aria-expanded", String(!isExpanded));
-			mobileMenu.classList.toggle("hidden");
-		});
-
-		// Close menu when clicking outside
-		document.addEventListener("click", (e) => {
-			if (
-				!menuButton.contains(e.target) &&
-				!mobileMenu.contains(e.target) &&
-				!mobileMenu.classList.contains("hidden")
-			) {
-				menuButton.setAttribute("aria-expanded", "false");
-				mobileMenu.classList.add("hidden");
-			}
-		});
-
-		// Close menu on escape key
-		document.addEventListener("keydown", (e) => {
-			if (e.key === "Escape" && !mobileMenu.classList.contains("hidden")) {
-				menuButton.setAttribute("aria-expanded", "false");
-				mobileMenu.classList.add("hidden");
-				menuButton.focus();
-			}
-		});
-	}
-</script>

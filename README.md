@@ -1,6 +1,6 @@
-# Bank Statement Parser
+# Bank PDF to Sheet
 
-Bank Statement Parser is a local-first web app that extracts transactions from bank statement PDFs and prepares them for spreadsheet workflows.
+Bank PDF to Sheet is a local-first web app that extracts transactions from bank statement PDFs and prepares them for spreadsheet workflows.
 
 ## What It Does
 
@@ -103,7 +103,7 @@ src/
       bankParser.ts                # Generic parser interfaces
   pages/
     index.astro                    # Main parser page
-    about.astro
+    faq.astro
     feedback.astro
     support.astro
 ```
