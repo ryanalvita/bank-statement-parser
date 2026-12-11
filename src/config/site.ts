@@ -56,6 +56,11 @@ export const TOOLS = [
     description: "PDF statements to spreadsheet",
   },
   {
+    name: "Blood Test Log",
+    href: "https://bloodtest.ryanalvita.com",
+    description: "Track glucose, cholesterol and uric acid",
+  },
+  {
     name: "Appendix",
     href: "https://appendix.ryanalvita.com",
     description: "Images to a captioned MS Word appendix",
