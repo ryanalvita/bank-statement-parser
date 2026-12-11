@@ -56,6 +56,11 @@ export const TOOLS = [
     description: "PDF statements to spreadsheet",
   },
   {
+    name: "Appendix",
+    href: "https://appendix.ryanalvita.com",
+    description: "Images to a captioned MS Word appendix",
+  },
+  {
     name: "Pilih SMA",
     href: "https://pilihsma.ryanalvita.com",
     description: "Explore and compare SMA data",
